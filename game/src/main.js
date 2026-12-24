@@ -52,6 +52,10 @@ function stageShot(name) {
   if (name === "cover") state.mode = "cover";
   if (name === "play") state.mode = "play";
   if (name === "north") {
+    const lm2 = LANDMARKS[55];
+    state.player = { x: lm2.x - 160, y: lm2.y + 120 };
+    state.vehicle = 2;
+    state.facing = Math.PI / 2;
     state.mode = "play";
     state.northIndex = 1;
     state.dawns = 1;

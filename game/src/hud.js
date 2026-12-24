@@ -5,13 +5,16 @@ const el = (id) => document.getElementById(id);
 let toastTimer = 0;
 
 export function updateHud(state) {
+  const chrome = state.mode === "play" || state.mode === "win" ? "" : "none";
+  el("hud").style.display = chrome === "" ? "flex" : "none";
+  el("controls").style.display = chrome;
   const region = regionAt(state.player.x, state.player.y);
   el("hud-region").textContent = `📍 ${region.name}`;
   el("hud-beacons").textContent = `🧭 Beacons ${state.beacons.size}/12`;
   el("hud-landmarks").textContent = `🏛 Landmarks ${state.claimed.size}/96`;
   const quest = QUESTS[state.questIndex % QUESTS.length];
   el("hud-quest").textContent =
-    `✦ Quest ${state.questsDone + 1}/48: ${quest.name} → ${quest.toName}`;
+    `✦ Quest ${state.questsDone + 1}/48 → ${quest.toName}`;
   const vehicle = VEHICLES[state.vehicle];
   el("hud-vehicle").textContent = `${vehicle.icon} ${vehicle.name} (V)`;
   const left = Math.max(0, Math.ceil(NORTH_PERIOD - state.northTimer));

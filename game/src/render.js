@@ -273,8 +273,10 @@ export function drawWorld(ctx, state, W, H, t) {
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, W, H);
 
-  drawCompass(ctx, state, W, H);
-  drawMinimap(ctx, state, W, H);
+  if (state.mode === "play" || state.mode === "win") {
+    drawCompass(ctx, state, W, H);
+    drawMinimap(ctx, state, W, H);
+  }
 }
 
 function drawCompass(ctx, state, W, H) {
@@ -302,10 +304,23 @@ function drawCompass(ctx, state, W, H) {
   ctx.closePath();
   ctx.fillStyle = "#8a6a42";
   ctx.fill();
+  // Cream badge at the needle tip; letter counter-rotated to stay upright.
+  ctx.save();
+  ctx.translate(0, -r + 30);
+  ctx.rotate((-state.northIndex * Math.PI) / 2);
+  ctx.beginPath();
+  ctx.arc(0, 0, 19, 0, Math.PI * 2);
+  ctx.fillStyle = "#fff7e0";
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = RED;
+  ctx.stroke();
   ctx.fillStyle = RED;
-  ctx.font = "bold 30px Georgia, serif";
+  ctx.font = "bold 26px Georgia, serif";
   ctx.textAlign = "center";
-  ctx.fillText("N", 0, -r + 38);
+  ctx.textBaseline = "middle";
+  ctx.fillText("N", 0, 1);
+  ctx.restore();
   ctx.restore();
   ctx.fillStyle = INK;
   ctx.font = "bold 19px Georgia, serif";
@@ -384,6 +399,9 @@ export function drawCover(ctx, W, H) {
   ctx.fillText("bring the compass home.", W / 2, 390);
 
   ctx.font = "900 92px Georgia, serif";
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = "rgba(43,26,12,0.9)";
+  ctx.strokeText("4,608 JOURNEYS", W / 2, 492);
   ctx.fillStyle = "#ff3b2f";
   ctx.fillText("4,608 JOURNEYS", W / 2, 492);
 
@@ -392,9 +410,6 @@ export function drawCover(ctx, W, H) {
   ctx.fillStyle = "#ffe9a8";
   ctx.fillText("12 regions · 96 landmarks · 48 quests · 24 routes", W / 2, 552);
 
-  ctx.font = "26px Georgia, serif";
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText("WASD move · V vehicle · E claim · C codex · collect 12 beacons", W / 2, 606);
   ctx.font = "bold 30px Georgia, serif";
   ctx.fillStyle = GOLD;
   ctx.fillText("— click or press Enter to explore —", W / 2, 660);
