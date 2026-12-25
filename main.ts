@@ -2,22 +2,26 @@
 // directory and writes dossier.json via the vendor kit's buildDossier.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
 
-const root = import.meta.dir;
+const root = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 mkdirSync(out, { recursive: true });
 cpSync(join(root, "game"), join(out, "game"), { recursive: true });
-cpSync(join(root, "screenshots"), join(out, "screenshots"), { recursive: true });
-for (const extra of ["README.md", "LICENSE", "shots.json"]) {
-  const src = join(root, extra);
-  if (existsSync(src)) cpSync(src, join(out, extra));
-}
+mkdirSync(join(out, "screenshots"), { recursive: true });
+if (existsSync(join(root, "screenshots")))
+  cpSync(join(root, "screenshots"), join(out, "screenshots"), { recursive: true });
 
-// buildDossier reads game/ + screenshots/ under root and returns the
-// dossier bytes (schema makefun/dossier/v1, cover = first screenshot).
-const dossier = await buildDossier(root, { text_max_bytes: 1048576 });
+// Scorer caps: text_max_bytes shapes the dossier bytes the judge reads.
+const dossier = buildDossier(out, {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+});
 writeFileSync(join(out, "dossier.json"), dossier);
 
 console.log(
