@@ -1,5 +1,9 @@
 # NORTHLESS
 
+[![make.fun bounty](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/aithhg/northless/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/aithhg/northless/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+
 **every dawn, north moves — the world rotates under your route, bring the compass home.**
 
 An open-world compass odyssey on a parchment continent of **12 regions** and
